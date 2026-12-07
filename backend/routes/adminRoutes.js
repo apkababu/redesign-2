@@ -1,0 +1,10 @@
+import { Router } from "express";
+import * as admin from "../controllers/adminController.js";
+import { requireAuth, requireAdmin } from "../middleware/auth.js";
+const router = Router();
+router.use(requireAuth, requireAdmin);
+router.get("/stats", admin.stats);
+router.patch("/users/:id/verification", admin.verifyUser);
+router.get("/reports", admin.listReports);
+router.patch("/reports/:id", admin.resolveReport);
+export default router;

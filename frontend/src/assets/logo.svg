@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" role="img" aria-label="SkillPulse">
+  <rect x="2" y="4" width="48" height="48" rx="12" fill="#17140f"/>
+  <path d="M36 18H22.5a6 6 0 0 0 0 12h7a6 6 0 0 1 0 12H15" fill="none" stroke="#f4efe6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="18" r="4" fill="#e8532b"/>
+  <text x="64" y="38" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',sans-serif" font-size="30" font-weight="700" letter-spacing="-1" fill="#17140f">Skill<tspan fill="#d23b17">Pulse</tspan></text>
+</svg>

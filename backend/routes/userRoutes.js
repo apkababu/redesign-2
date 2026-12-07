@@ -1,0 +1,11 @@
+import { Router } from "express";
+import * as users from "../controllers/userController.js";
+import { requireAuth } from "../middleware/auth.js";
+const router = Router();
+router.get("/", users.listUsers);
+router.patch("/me", requireAuth, users.updateMe);
+router.delete("/reviews/:reviewId", requireAuth, users.deleteReview);
+router.get("/:id", users.getUser);
+router.get("/:id/reviews", users.getReviews);
+router.put("/:id/reviews", requireAuth, users.saveReview);
+export default router;
