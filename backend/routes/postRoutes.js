@@ -4,6 +4,7 @@ import * as posts from "../controllers/postController.js";
 import { requireAuth } from "../middleware/auth.js";
 import { uploadVideo } from "../video.js";
 const router = Router();
+router.use(requireAuth);
 const uploadLimit = rateLimit({
   windowMs: 60 * 60 * 1000,
   limit: 30,
@@ -14,13 +15,13 @@ const uploadLimit = rateLimit({
   },
 });
 router.get("/", posts.listPosts);
-router.post("/", requireAuth, uploadLimit, uploadVideo, posts.createPost);
-router.delete("/comments/:commentId", requireAuth, posts.deleteComment);
+router.post("/", uploadLimit, uploadVideo, posts.createPost);
+router.delete("/comments/:commentId", posts.deleteComment);
 router.get("/:id", posts.getPost);
-router.patch("/:id", requireAuth, posts.updatePost);
-router.delete("/:id", requireAuth, posts.deletePost);
-router.put("/:id/reactions/:type", requireAuth, posts.setReaction);
+router.patch("/:id", posts.updatePost);
+router.delete("/:id", posts.deletePost);
+router.put("/:id/reactions/:type", posts.setReaction);
 router.get("/:id/comments", posts.listComments);
-router.post("/:id/comments", requireAuth, posts.addComment);
-router.post("/:id/reports", requireAuth, posts.reportPost);
+router.post("/:id/comments", posts.addComment);
+router.post("/:id/reports", posts.reportPost);
 export default router;

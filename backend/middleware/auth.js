@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
 import User from "../models/User.js";
 import { fail } from "./validate.js";
 
@@ -11,6 +12,7 @@ export async function optionalAuth(req, res, next) {
   } catch {
     return next();
   }
+  if (!data?.sub || !mongoose.isObjectIdOrHexString(data.sub)) return next();
   const user = await User.findById(data.sub).select("+tokenVersion");
   if (user && user.tokenVersion === data.version) req.user = user;
   next();

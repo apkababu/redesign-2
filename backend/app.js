@@ -7,7 +7,7 @@ import mongoose from "mongoose";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { optionalAuth } from "./middleware/auth.js";
+import { optionalAuth, requireAuth } from "./middleware/auth.js";
 import errorHandler from "./middleware/error.js";
 import { uploadDir } from "./video.js";
 import { topics, levels, reportReasons } from "./config/options.js";
@@ -16,13 +16,42 @@ import userRoutes from "./routes/userRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 
+function normalizeOrigin(value) {
+  if (!value) return null;
+  try {
+    return new URL(value.trim()).origin;
+  } catch {
+    return null;
+  }
+}
+
+function buildAllowedOrigins() {
+  const candidates = [
+    ...(process.env.FRONTEND_URL || "").split(","),
+    ...(process.env.CLIENT_URL || "").split(","),
+    process.env.RENDER_EXTERNAL_URL || "",
+    "https://redesign-2.onrender.com",
+  ];
+  if (process.env.NODE_ENV !== "production") {
+    candidates.push(
+      "http://localhost:1234",
+      `http://localhost:${process.env.PORT || 5000}`,
+    );
+  }
+  return [...new Set(candidates.map(normalizeOrigin).filter(Boolean))];
+}
+
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
-  app.set("trust proxy", Number(process.env.TRUST_PROXY || 0));
-  const origins = [process.env.FRONTEND_URL || "http://localhost:1234"];
-  if (process.env.NODE_ENV !== "production")
-    origins.push(`http://localhost:${process.env.PORT || 5000}`);
+  const trustProxy =
+    process.env.TRUST_PROXY !== undefined && process.env.TRUST_PROXY !== ""
+      ? Number(process.env.TRUST_PROXY)
+      : process.env.RENDER
+        ? 1
+        : 0;
+  app.set("trust proxy", trustProxy);
+  const origins = buildAllowedOrigins();
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -34,7 +63,15 @@ export function createApp() {
       crossOriginResourcePolicy: { policy: "same-site" },
     }),
   );
-  app.use(cors({ origin: origins, credentials: true }));
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin || origins.includes(origin)) return callback(null, true);
+        return callback(null, false);
+      },
+      credentials: true,
+    }),
+  );
   app.use(express.json({ limit: "40kb" }));
   app.use(cookieParser());
   app.get("/api/health", (req, res) =>
@@ -71,7 +108,7 @@ export function createApp() {
     next();
   });
   app.use("/api", optionalAuth);
-  app.get("/api/options", (req, res) =>
+  app.get("/api/options", requireAuth, (req, res) =>
     res.json({ topics, levels, reportReasons }),
   );
   app.use("/api/auth", authRoutes);
@@ -83,7 +120,14 @@ export function createApp() {
   );
   app.use(
     "/uploads",
-    express.static(uploadDir, { dotfiles: "deny", index: false, maxAge: "1d" }),
+    optionalAuth,
+    requireAuth,
+    express.static(uploadDir, {
+      dotfiles: "deny",
+      index: false,
+      maxAge: "1d",
+      setHeaders: (res) => res.set("Cache-Control", "private, max-age=86400"),
+    }),
   );
   app.use("/uploads", (req, res) => res.sendStatus(404));
   const frontend = fileURLToPath(new URL("../frontend/dist/", import.meta.url));
