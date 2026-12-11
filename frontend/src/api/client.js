@@ -6,6 +6,26 @@ const api = axios.create({
   timeout: 20000,
   headers: { "X-SkillPulse": "1" },
 });
+
+let unauthorizedHandler = null;
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = handler;
+}
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const url = error.config?.url || "";
+    if (
+      error.response?.status === 401 &&
+      !/^(\/api)?\/auth\/(login|signup|logout|me)/.test(url)
+    ) {
+      unauthorizedHandler?.();
+    }
+    return Promise.reject(error);
+  },
+);
+
 export default api;
 export function errorMessage(error) {
   if (error.code === "ERR_NETWORK")

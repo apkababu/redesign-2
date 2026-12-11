@@ -59,45 +59,23 @@ export default function App() {
     );
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route path="/login" element={<Auth key="login" />} />
+      <Route path="/signup" element={<Auth key="signup" signup />} />
+      <Route
+        element={
+          <Protected>
+            <Layout />
+          </Protected>
+        }
+      >
         <Route index element={<Feed key="explore" />} />
-        <Route
-          path="saved"
-          element={
-            <Protected>
-              <Feed key="saved" saved />
-            </Protected>
-          }
-        />
-        <Route path="login" element={<Auth key="login" />} />
-        <Route path="signup" element={<Auth key="signup" signup />} />
+        <Route path="saved" element={<Feed key="saved" saved />} />
         <Route path="creators" element={<Creators />} />
         <Route path="creators/:id" element={<Profile />} />
         <Route path="posts/:id" element={<PostDetail />} />
-        <Route
-          path="create"
-          element={
-            <Protected>
-              <CreatePost key="new" />
-            </Protected>
-          }
-        />
-        <Route
-          path="posts/:id/edit"
-          element={
-            <Protected>
-              <CreatePost key="edit" />
-            </Protected>
-          }
-        />
-        <Route
-          path="settings"
-          element={
-            <Protected>
-              <Settings />
-            </Protected>
-          }
-        />
+        <Route path="create" element={<CreatePost key="new" />} />
+        <Route path="posts/:id/edit" element={<CreatePost key="edit" />} />
+        <Route path="settings" element={<Settings />} />
         <Route
           path="admin"
           element={

@@ -23,13 +23,14 @@ export default function Layout() {
     setBusy(true);
     try {
       await logout();
-      navigate("/");
+      navigate("/login", { replace: true });
     } catch (err) {
       setError(errorMessage(err));
     } finally {
       setBusy(false);
     }
   }
+  if (!user) return null;
   const links = (
     <>
       <NavLink to="/" end>
