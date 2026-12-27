@@ -2296,3 +2296,17 @@ input[type="checkbox"] {
     transition-duration: 0.001ms !important;
   }
 }
+
+.auth-form .install-app { margin-top: 16px; text-align: center; }
+.install-app button { min-height: 44px; }
+.install-app p { padding: 10px; font-size: 14px; color: var(--ink-soft); background: var(--paper-deep); border-radius: 8px; }
+.account-menu .dropdown { max-height: calc(100dvh - var(--header-h) - 16px); overflow-y: auto; }
+@media (display-mode: standalone) {
+  .install-app { display: none; }
+}
+@media (max-width: 420px) {
+  .feed-head { flex-wrap: wrap; gap: 12px; }
+  .post-actions button, .post-actions a { padding: 10px 7px; }
+  .auth-tabs a { padding: 0 5px; }
+  .pagination { flex-wrap: wrap; }
+}

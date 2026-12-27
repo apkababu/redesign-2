@@ -1,3 +1,4 @@
+import InstallApp from "./InstallApp";
 import React, { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
@@ -88,6 +89,7 @@ export default function Layout() {
                         Administration
                       </Link>
                     )}
+                    <InstallApp />
                     <button onClick={signOut} disabled={busy}>
                       <LogOut size={16} />
                       {busy ? "Signing out…" : "Sign out"}
