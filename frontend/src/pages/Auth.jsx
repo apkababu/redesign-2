@@ -1,3 +1,4 @@
+import InstallApp from "../components/InstallApp";
 import React, { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -265,6 +266,7 @@ export default function Auth({ signup = false }) {
             </button>
           </form>
 
+          <InstallApp />
           <p className="auth-switch">
             {signup ? "Already part of the community?" : "New to SkillPulse?"}{" "}
             <Link to={signup ? "/login" : "/signup"} state={location.state}>

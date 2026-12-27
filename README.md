@@ -1,6 +1,6 @@
 # SkillPulse
 
-A community for learning from other people's work. Browse without signing in, publish a skill note or short demonstration, find creators by skill, ask questions, leave a review, and save posts for later.
+A community for learning from other people's work. Sign in to browse, publish a skill note or short demonstration, find creators by skill, ask questions, leave a review, and save posts for later.
 
 ## Run on Windows
 
@@ -62,3 +62,18 @@ To follow one feature, start at CreatePost.jsx, follow the POST request to postR
 From frontend, run npm.cmd run build. Restart the backend after building and open http://localhost:5000 to use the compiled site. For deployment, use HTTPS, set NODE_ENV=production and FRONTEND_URL to the public site origin, and provide a persistent disk for UPLOAD_DIR. Back up both the database and video directory.
 
 From backend, run npm.cmd test. The integration test uses a separate temporary MongoDB instance and downloads a MongoDB binary on first run. It does not use your project database.
+
+## Install SkillPulse on a phone or laptop
+
+Run `npm ci` and `npm run build` inside frontend. Start or restart backend
+after the build. Serve frontend/dist, /api and /uploads from the same HTTPS
+origin. Test locally at http://localhost:5000, not the Parcel development port.
+Keep the existing database, environment variables and upload storage.
+
+Open the site in a regular browser window. Select Install SkillPulse on the
+login page or in the account menu. In Chrome or Edge you can also use the
+address bar install icon. On iPhone use Safari → Share → Add to Home Screen.
+On macOS Safari use File → Add to Dock.
+
+Only the public offline notice is precached. Sign-in, posts, saved items and
+videos require connectivity. Reopen the app online after a deployment.
